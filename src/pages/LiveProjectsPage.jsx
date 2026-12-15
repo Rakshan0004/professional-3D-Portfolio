@@ -79,11 +79,15 @@ const LiveBadge = () => (
 const LiveProjectCard = ({ project, index, cardRef }) => {
   const badge = typeBadge[project.type] || typeBadge.personal;
   return (
-    <Link
-      to={`/live/${project.id}`}
+    <article
       ref={cardRef}
       className="group relative rounded-2xl overflow-hidden border border-white/5 bg-black-100 transition-all duration-500 hover:border-emerald-500/30 hover:-translate-y-1 hover:shadow-[0_0_40px_rgba(16,185,129,0.12)] block"
     >
+      <Link
+        to={`/live/${project.id}`}
+        aria-label={`View ${project.title} details`}
+        className="absolute inset-0 z-10 rounded-2xl"
+      />
       {/* Screenshot */}
       <div className="relative overflow-hidden w-full aspect-video max-h-[200px] md:max-h-[240px]">
         <img
@@ -134,22 +138,21 @@ const LiveProjectCard = ({ project, index, cardRef }) => {
         {/* Quick links preview */}
         <div className="flex flex-wrap gap-2 mt-1 pt-3 border-t border-white/5">
           {project.links.slice(0, 3).map((link) => (
-            <span
+            <a
               key={link.label}
-              onClick={(e) => {
-                e.preventDefault();
-                window.open(link.url, "_blank", "noopener,noreferrer");
-              }}
-              className="flex items-center gap-1.5 text-xs text-white/40 hover:text-white/70 transition-colors px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/5 hover:border-white/15 cursor-pointer"
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-20 flex items-center gap-1.5 text-xs text-white/40 hover:text-white/70 transition-colors px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/5 hover:border-white/15 cursor-pointer"
             >
               <span className="text-white/30">{getIcon(link.icon)}</span>
               {link.label}
               <ExternalIcon />
-            </span>
+            </a>
           ))}
         </div>
       </div>
-    </Link>
+    </article>
   );
 };
 

@@ -86,6 +86,15 @@ const securityPractices = [
 
 const caseStudies = [
   {
+    id: "loopgoer",
+    title: "LoopGoer",
+    label: "Live product",
+    problem: "Live Chicago transit tracking and trip planning across CTA, Metra, and Divvy.",
+    built: "Spring Boot API caching live transit feeds for Expo/React Native apps on iOS and Android, with 800+ tests.",
+    tags: ["Spring Boot", "React Native", "PostgreSQL"],
+    link: "https://loopgoer.com/",
+  },
+  {
     id: "lawsafe",
     title: "LawSafe",
     label: "PunkRaven",
@@ -102,15 +111,6 @@ const caseStudies = [
     built: "Go control plane on LiveKit with per-session encryption and consent-gated recording.",
     tags: ["Go", "Python", "LiveKit"],
     link: "https://github.com/punk-raven/dafter",
-  },
-  {
-    id: "hyacinte",
-    title: "Hyacinte AI",
-    label: "Client",
-    problem: "Private AI answers over sensitive documents.",
-    built: "Multi-tenant RAG on AWS Bedrock, so data never leaves AWS. Shipped solo in 3 months.",
-    tags: ["FastAPI", "AWS Bedrock", "Qdrant"],
-    link: null,
   },
 ];
 
@@ -288,20 +288,6 @@ const expCards = [
     techStack: ["FastAPI", "Go", "Next.js", "Expo", "PostgreSQL", "LiveKit", "AWS", "OpenTofu"],
   },
   {
-    title: "Freelance Full Stack Developer",
-    company: "Hyacinte AI",
-    date: "Apr 2026 – Jun 2026",
-    location: "Remote",
-    summary:
-      "Designed and built a bilingual (English/French) AI executive intelligence platform as the sole engineer.",
-    highlights: [
-      "Delivered a working multi-tenant RAG prototype solo in 3 months",
-      "Ran the LLM on AWS Bedrock so sensitive client documents never left AWS",
-      "Org-level data isolation with RBAC in Postgres, tenant-scoped search in Qdrant, and async OCR/ingestion on Redis + Dramatiq",
-    ],
-    techStack: ["Python", "FastAPI", "PostgreSQL", "Qdrant", "Redis", "AWS Bedrock"],
-  },
-  {
     title: "Software Engineer",
     company: "Pluto Rides",
     date: "Jan 2026 – Apr 2026",
@@ -454,24 +440,37 @@ const educationData = [
 
 const projects = [
   {
-    id: "chitransit",
-    title: "ChiTransit — Chicago 'L' Transit App",
+    id: "loopgoer",
+    title: "LoopGoer: Bus & Train Tracker",
     description:
-      "A Chicago 'L' transit app with a live train map, real-time arrivals, and a smart trip planner — backed by a Spring Boot API built around CTA's data limits.",
-    image: "/images/chitransit-map.png",
+      "A free Chicago transit app with live CTA 'L' train, bus, and Metra tracking, real-time arrivals, multimodal trip planning, and a station-by-station city guide — live on iOS, Android, and loopgoer.com.",
+    image: "/images/loopgoer-cover.png",
     screenshots: [
-      "/images/chitransit-map.png",
-      "/images/chitransit-train-detail.png",
-      "/images/chitransit-arrivals.png",
+      "/images/loopgoer-screen-1.png",
+      "/images/loopgoer-screen-2.png",
+      "/images/loopgoer-screen-3.png",
+      "/images/loopgoer-screen-4.png",
     ],
     tags: ["Spring Boot", "React Native", "Expo", "PostgreSQL", "RAPTOR Routing", "MapLibre", "ArchUnit", "Docker"],
     githubUrl: "https://github.com/Rakshan0004",
-    demoUrl: null,
+    demoUrl: "https://loopgoer.com/",
+    storeLinks: [
+      {
+        label: "App Store",
+        url: "https://apps.apple.com/in/app/loopgoer-bus-train-tracker/id6842890855",
+        icon: "apple",
+      },
+      {
+        label: "Play Store",
+        url: "https://play.google.com/store/apps/details?id=com.loopgoer.android&pcampaignid=web_share",
+        icon: "android",
+      },
+    ],
     featured: false,
     type: "personal",
     details: {
       overview:
-        "ChiTransit is a full-stack Chicago 'L' transit app: a Spring Boot backend that caches and cleans up CTA's live train data, and an Expo/React Native app with a live map, real-time arrivals, and a trip planner. Built solo in 4 weeks with 800+ automated tests. Feature-complete and tested on Android; not yet publicly deployed.",
+        "LoopGoer is a full-stack Chicago transit app live on the App Store, Google Play, and loopgoer.com: a Spring Boot backend that caches and normalizes live CTA train, bus, and Metra data, paired with an Expo/React Native mobile app featuring a live map, real-time arrivals, multimodal trip planning, and a station-by-station city guide. Built with 800+ automated tests.",
       highlights: [
         "Custom trip planner that finds both the fastest route and the one with fewest transfers, not just a single \"best\" option",
         "Live map covering all 8 CTA rail lines, with trains that move smoothly between updates instead of jumping",
@@ -763,25 +762,38 @@ const projects = [
 
 const liveProjects = [
   {
-    id: "chitransit",
-    title: "ChiTransit",
-    tagline: "Chicago 'L' Transit Companion",
+    id: "loopgoer",
+    title: "LoopGoer: Bus & Train Tracker",
+    tagline: "Chicago Transit App — CTA, Metra & Divvy",
     description:
-      "A Chicago 'L' transit app with a live train map, real-time arrivals, and a smart trip planner — backed by a Spring Boot API built around CTA's data limits.",
-    image: "/images/chitransit-map.png",
+      "Live CTA 'L' train, bus, and Metra tracking, real-time arrivals, door-to-door trip planning, and a city guide by station — live on iOS, Android, and loopgoer.com.",
+    image: "/images/loopgoer-cover.png",
     screenshots: [
-      "/images/chitransit-map.png",
-      "/images/chitransit-train-detail.png",
-      "/images/chitransit-arrivals.png",
+      "/images/loopgoer-screen-1.png",
+      "/images/loopgoer-screen-2.png",
+      "/images/loopgoer-screen-3.png",
+      "/images/loopgoer-screen-4.png",
     ],
     tags: ["Spring Boot", "React Native", "Expo", "PostgreSQL", "Trip Planner", "MapLibre"],
-    links: [],
+    links: [
+      { label: "Website", url: "https://loopgoer.com/", icon: "globe" },
+      {
+        label: "Play Store",
+        url: "https://play.google.com/store/apps/details?id=com.loopgoer.android&pcampaignid=web_share",
+        icon: "android",
+      },
+      {
+        label: "App Store",
+        url: "https://apps.apple.com/in/app/loopgoer-bus-train-tracker/id6842890855",
+        icon: "apple",
+      },
+    ],
     featured: false,
-    projectRef: "chitransit",
+    projectRef: "loopgoer",
     type: "personal",
     details: {
       overview:
-        "A Spring Boot API caches and cleans up CTA's live train data, and an Expo/React Native app shows a live map, real-time arrivals, and a trip planner. It isn't deployed publicly yet, but it's feature-complete and tested on Android, with 800+ automated tests.",
+        "A Spring Boot API caches and normalizes live CTA train, bus, and Metra data for cross-platform iOS and Android apps built with Expo/React Native — featuring a live map, real-time arrivals, multimodal trip planning, and a Chicago station guide. Live on the App Store, Google Play, and loopgoer.com, backed by 800+ automated tests.",
       highlights: [
         "Custom trip planner over Chicago's full train schedule — 269,000+ scheduled stops across 8 lines",
         "One shared backend call serves every user, built around CTA's 100,000-requests-a-day limit",

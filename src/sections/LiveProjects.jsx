@@ -7,7 +7,7 @@ import { liveProjects } from "../constants";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HOMEPAGE_LIVE_IDS = ["logistics-platform", "kmpleet", "plutorides"];
+const HOMEPAGE_LIVE_IDS = ["loopgoer", "kmpleet", "plutorides"];
 
 const tagColors = [
   "bg-blue-500/15 text-blue-300 border-blue-500/30",
@@ -59,11 +59,15 @@ const getIcon = (type) => {
 };
 
 const LiveCard = ({ project, cardRef }) => (
-  <Link
-    to={`/live/${project.id}`}
+  <article
     ref={cardRef}
-    className="group flex flex-col rounded-2xl overflow-hidden border border-white/8 bg-white/[0.03] hover:bg-white/[0.06] hover:border-emerald-500/25 transition-all duration-400 hover:-translate-y-1 hover:shadow-[0_16px_48px_rgba(16,185,129,0.1)]"
+    className="group relative flex flex-col rounded-2xl overflow-hidden border border-white/8 bg-white/[0.03] hover:bg-white/[0.06] hover:border-emerald-500/25 transition-all duration-400 hover:-translate-y-1 hover:shadow-[0_16px_48px_rgba(16,185,129,0.1)]"
   >
+    <Link
+      to={`/live/${project.id}`}
+      aria-label={`View ${project.title} details`}
+      className="absolute inset-0 z-10 rounded-2xl"
+    />
     {/* Screenshot */}
     <div className="relative overflow-hidden w-full h-[140px] 2xl:h-[180px]">
       <img
@@ -109,25 +113,24 @@ const LiveCard = ({ project, cardRef }) => (
 
       <div className="flex items-center gap-2 mt-1 pt-3 border-t border-white/6 flex-wrap">
         {project.links.slice(0, 2).map((link) => (
-          <span
+          <a
             key={link.label}
-            onClick={(e) => {
-              e.preventDefault();
-              window.open(link.url, "_blank", "noopener,noreferrer");
-            }}
-            className="flex items-center gap-1 text-[10px] text-white/35 hover:text-white/65 transition-colors cursor-pointer px-2 py-1 rounded-lg bg-white/[0.04] border border-white/6 hover:border-white/15"
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative z-20 flex items-center gap-1 text-[10px] text-white/35 hover:text-white/65 transition-colors cursor-pointer px-2 py-1 rounded-lg bg-white/[0.04] border border-white/6 hover:border-white/15"
           >
             <span className="text-white/20">{getIcon(link.icon)}</span>
             {link.label}
             <ExternalIcon />
-          </span>
+          </a>
         ))}
         <span className="flex items-center gap-0.5 text-[11px] text-white/20 group-hover:text-emerald-400/60 transition-colors ml-auto">
           Details <ChevronRight />
         </span>
       </div>
     </div>
-  </Link>
+  </article>
 );
 
 const LiveProjects = () => {
